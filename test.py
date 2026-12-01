@@ -13,5 +13,5 @@ def formula(row):
 
     return row
 
-row = run_formula(formula, row, extra_info=False)
+row = run_formula(formula, row)
 

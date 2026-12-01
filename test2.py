@@ -11,6 +11,6 @@ def formula(row):
 
 for _ in range(3):
     print("running...")
-    row = run_formula(formula, row, extra_info=True)
+    row = run_formula(formula, row)[-1]
     row = row.i()
 
