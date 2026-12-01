@@ -1,9 +1,21 @@
 class Row:
     def __init__(self, *indexes, modulus=12):
+        if len(indexes) == 1 and indexes[0] is not int:
+            indexes = indexes[0]
         for i in indexes:
             assert type(i) is int
         self.indexes = indexes
         self.modulus = modulus
+
+    @classmethod
+    def from_intervals(cls, root, intervals, modulus=12):
+        result = [root]
+        for i in intervals:
+            result.append((result[-1] + i) % modulus)
+        return cls(result, modulus=modulus)
+
+    def derive_from_intervals(self, root, intervals):
+        return __class__.from_intervals(root, intervals, modulus=self.modulus)
 
     def derive(self, indexes):
         return __class__(*indexes, modulus=self.modulus)
@@ -12,11 +24,11 @@ class Row:
         return len(self.indexes)
 
     def __mul__(self, factor):
-        return self.derive([(i * factor) % self.modulus for i in self.indexes])
+        return self.multiply(factor)
 
     def __add__(self, rhs):
         if type(rhs) is int:
-            return self.derive([(i + rhs) % self.modulus for i in self.indexes])
+            return self.transpose(rhs)
         elif type(rhs) is __class__:
             return self.join(rhs)
         else:
@@ -30,6 +42,12 @@ class Row:
 
     def __eq__(self, other):
         return self.indexes == other.indexes
+
+    def transpose(self, n):
+        return self.derive([(i + n) % self.modulus for i in self.indexes])
+
+    def multiply(self, factor):
+        return self.derive([(i * factor) % self.modulus for i in self.indexes])
 
     def count(self, n):
         return self.indexes.count(n)
@@ -54,7 +72,9 @@ class Row:
 
     def rotate(self, count):
         count = count % len(self)
-        return self.derive((self.indexes[len(self)-count:] + self.indexes[:len(self)-count]))
+        return self.derive(
+            (self.indexes[len(self)-count:] + self.indexes[:len(self)-count])
+        )
 
     def normalize(self):
         return self + (-self[0])
@@ -91,4 +111,13 @@ class Row:
         part_len = int(len(self) / divisions)
         start = n*part_len
         return self.derive(self.indexes[start:start+part_len])
+
+    def intervals(self, absolute=True, include_last=True):
+        def conditional_abs(v):
+            return abs(v) if absolute else v
+        return self.derive([
+            conditional_abs(
+                self[(i+1) % self.modulus] - self[i]
+            ) for i in range(len(self) - (0 if include_last else 1))
+        ])
 
