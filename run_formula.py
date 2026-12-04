@@ -24,7 +24,6 @@ def print_row(row, format_value=None, print_missing=True):
     ]) + RESET, missing)
 
 def print_frequencies(rows):
-    print("frequencies:")
     for i in range(rows[0].modulus):
         occurences = 0
         for row in rows:

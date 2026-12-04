@@ -1,7 +1,6 @@
 from tonrader import *
 from run_formula import run_formula
 
-modulus = 12
 row = Row(0, 8, 5, 1, 6, 3, 10, 2, 7, 9, 4, 11)
 
 def formula(row):

@@ -100,6 +100,13 @@ class Row:
                     other_i += 1
         return self.derive(result)
 
+    def swap(self, a, b):
+        indexes = list(self.indexes)
+        new_b = indexes[a]
+        indexes[a] = indexes[b]
+        indexes[b] = new_b
+        return self.derive(indexes)
+
     def split(self, divisions):
         parts = []
         for i in range(divisions):
