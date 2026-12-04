@@ -4,7 +4,9 @@ import os
 import sys
 import runpy
 
-os.chdir("examples")
-sys.path.append("..")
-runpy.run_path(sys.argv[1].lstrip("examples/").rstrip(".py") + ".py")
+sys.path.append("examples")
+path = sys.argv[1]
+path = path[len("examples/"):] if path.startswith("examples/") else path
+path = path[:-len(".py")] if path.endswith(".py") else path
+runpy.run_module(path)
 
