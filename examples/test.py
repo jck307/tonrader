@@ -1,5 +1,5 @@
 from tonrader import *
-from run_formula import run_formula
+from extras import run_formula
 
 row = Row(0, 8, 5, 1, 6, 3, 10, 2, 7, 9, 4, 11)
 
