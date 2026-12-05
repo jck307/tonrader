@@ -1,6 +1,5 @@
 #!/bin/python
 
-import os
 import sys
 import runpy
 
