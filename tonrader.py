@@ -82,6 +82,9 @@ class Row:
     def join(self, other):
         return self.derive((self.indexes + other.indexes))
 
+    def repeat(self, count):
+        return self.derive(self.indexes * count)
+
     def merge(self, other, mode):
         assert len(self) == len(other)
         assert (len(self) * 2) % len(mode) == 0
